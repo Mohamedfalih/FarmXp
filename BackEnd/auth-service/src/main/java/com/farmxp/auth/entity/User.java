@@ -29,8 +29,7 @@ public class User {
 
     @Column(
         name = "active",
-        nullable = false,
-        columnDefinition = "NUMBER(1)"
+        nullable = false
     )
     private Boolean active = true;
 
