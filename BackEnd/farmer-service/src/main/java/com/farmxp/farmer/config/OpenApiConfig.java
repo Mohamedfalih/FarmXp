@@ -1,22 +1,22 @@
+
 package com.farmxp.farmer.config;
 
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import io.swagger.v3.oas.models.servers.Server;
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeIn;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
-import io.swagger.v3.oas.annotations.servers.Server;
-
-import org.springframework.context.annotation.Configuration;
+import org.springdoc.core.customizers.OpenApiCustomizer;
 
 @Configuration
 @OpenAPIDefinition(
-    servers = {
-        @Server(
-            url = "http://localhost:9090",
-            description = "FarmXP API Gateway"
-        )
-    },
     security = {
         @SecurityRequirement(
             name = "Bearer Authentication"
@@ -31,4 +31,15 @@ import org.springframework.context.annotation.Configuration;
     in = SecuritySchemeIn.HEADER
 )
 public class OpenApiConfig {
+
+    @Value("${farmxp.openapi.server-url}")
+    private String serverUrl;
+
+    @Bean
+    public OpenApiCustomizer openApiServerCustomizer() {
+        return openApi -> openApi.setServers(
+            List.of(new Server().url(serverUrl)
+                .description("FarmXP API Gateway"))
+        );
+    }
 }
