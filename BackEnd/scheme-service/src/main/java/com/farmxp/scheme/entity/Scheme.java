@@ -12,15 +12,7 @@ import java.time.LocalDateTime;
 public class Scheme {
 
     @Id
-    @GeneratedValue(
-            strategy = GenerationType.SEQUENCE,
-            generator = "scheme_seq"
-    )
-    @SequenceGenerator(
-            name = "scheme_seq",
-            sequenceName = "GOVT_SCHEMES_SEQ",
-            allocationSize = 1
-    )
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "SCHEME_ID")
     private Long schemeId;
 

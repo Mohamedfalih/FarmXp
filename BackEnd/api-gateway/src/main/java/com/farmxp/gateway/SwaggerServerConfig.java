@@ -1,18 +1,21 @@
 
 package com.farmxp.gateway;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.beans.factory.annotation.Value;
 
 @Configuration
 public class SwaggerServerConfig {
 
+    @Value("${farmxp.swagger.farmer.url:lb://FARMER-SERVICE}")
+    private String farmerSwaggerUrl;
+
+
     @Bean
     public RouteLocator authSwaggerRoute(RouteLocatorBuilder builder) {
-
         return builder.routes()
             .route("auth-swagger", route -> route
                 .path("/swagger/auth/**")
@@ -26,9 +29,6 @@ public class SwaggerServerConfig {
             )
             .build();
     }
-    
-    @Value("${farmxp.swagger.farmer.url:lb://FARMER-SERVICE}")
-    private String farmerSwaggerUrl;
 
     @Bean
     public RouteLocator farmerSwaggerRoute(RouteLocatorBuilder builder) {
@@ -45,4 +45,6 @@ public class SwaggerServerConfig {
             )
             .build();
     }
+
+ 
 }
