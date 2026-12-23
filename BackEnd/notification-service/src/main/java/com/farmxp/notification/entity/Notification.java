@@ -20,6 +20,7 @@ public class Notification {
 
     private String notificationType;
 
+    @Column(name = "is_read")
     private boolean read;
 
     private LocalDateTime createdAt;
