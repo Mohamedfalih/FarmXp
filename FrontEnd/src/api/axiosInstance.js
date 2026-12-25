@@ -5,7 +5,7 @@ import axios from "axios";
 // ============================================================
 
 const axiosInstance = axios.create({
-  baseURL: "http://localhost:9090",
+  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:9090",
   timeout: 35000,
 
   headers: {
@@ -34,8 +34,10 @@ axiosInstance.interceptors.request.use(
     // --------------------------------------------------------
 
     const isAuthRequest =
-      config.url === "/api/auth/login" ||
-      config.url === "/api/auth/register";
+    config.url === "/api/auth/login" ||
+    config.url === "/api/auth/register" ||
+    config.url === "/api/auth/forgot-password" ||
+    config.url === "/api/auth/reset-password";
 
     if (token && !isAuthRequest) {
       config.headers.Authorization = `Bearer ${token}`;

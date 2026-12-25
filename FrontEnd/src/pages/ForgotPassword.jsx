@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Box, Card, Typography, TextField, Button, Alert } from '@mui/material';
-import axios from 'axios';
+import axiosInstance from '../api/axiosInstance';
 import './LoginPage.css';
 
 const ForgotPassword = () => {
@@ -23,7 +23,7 @@ const ForgotPassword = () => {
 
     setLoading(true);
     try {
-      const response = await axios.post('http://localhost:9090/api/auth/forgot-password', { email });
+      const response = await axiosInstance.post('/api/auth/forgot-password', { email });
       setMessage(response.data.message || 'If an account exists, a reset link will be sent.');
     } catch (err) {
       // Keep error vague for security

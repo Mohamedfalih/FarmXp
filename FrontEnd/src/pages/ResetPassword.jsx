@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Box, Card, Typography, TextField, Button, Alert } from '@mui/material';
-import axios from 'axios';
+import axiosInstance from '../api/axiosInstance';
 import './LoginPage.css';
 
 const ResetPassword = () => {
@@ -33,10 +33,10 @@ const ResetPassword = () => {
 
     setLoading(true);
     try {
-      const response = await axios.post('http://localhost:9090/api/auth/reset-password', {
-        token,
-        newPassword
-      });
+      const response = await axiosInstance.post('/api/auth/reset-password', {
+      token,
+      newPassword
+    });
       setMessage('Password reset successfully. You can now login.');
       setTimeout(() => navigate('/login'), 3000);
     } catch (err) {
