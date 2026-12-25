@@ -11,15 +11,7 @@ import java.time.LocalDateTime;
 public class Module {
 
     @Id
-    @GeneratedValue(
-            strategy = GenerationType.SEQUENCE,
-            generator = "module_seq"
-    )
-    @SequenceGenerator(
-            name = "module_seq",
-            sequenceName = "LEARNING_MODULE_SEQ",
-            allocationSize = 1
-    )
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "module_id")
     private Long moduleId;
 

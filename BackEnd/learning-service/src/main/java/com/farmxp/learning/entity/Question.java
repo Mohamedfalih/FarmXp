@@ -7,13 +7,7 @@ import jakarta.persistence.*;
 public class Question {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,
-            generator = "question_seq")
-    @SequenceGenerator(
-            name = "question_seq",
-            sequenceName = "LEARNING_QUESTION_SEQ",
-            allocationSize = 1
-    )
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "question_id")
     private Long questionId;
 

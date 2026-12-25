@@ -9,13 +9,7 @@ import jakarta.persistence.*;
 public class Game {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,
-            generator = "game_seq")
-    @SequenceGenerator(
-            name = "game_seq",
-            sequenceName = "LEARNING_GAME_SEQ",
-            allocationSize = 1
-    )
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "game_id")
     private Long gameId;
 

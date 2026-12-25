@@ -21,13 +21,7 @@ import java.time.LocalDateTime;
 public class Progress {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE,
-            generator = "progress_seq")
-    @SequenceGenerator(
-            name = "progress_seq",
-            sequenceName = "LEARNING_PROGRESS_SEQ",
-            allocationSize = 1
-    )
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "progress_id")
     private Long progressId;
 

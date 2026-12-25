@@ -13,14 +13,12 @@ import org.springframework.context.annotation.Configuration;
 @OpenAPIDefinition(
     servers = {
         @Server(
-            url = "http://localhost:9090",
+            url = "${farmxp.openapi.server-url}",
             description = "FarmXP API Gateway"
         )
     },
     security = {
-        @SecurityRequirement(
-            name = "Bearer Authentication"
-        )
+        @SecurityRequirement(name = "Bearer Authentication")
     }
 )
 @SecurityScheme(
