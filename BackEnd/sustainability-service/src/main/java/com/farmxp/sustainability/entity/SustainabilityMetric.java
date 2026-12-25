@@ -11,12 +11,7 @@ import java.time.LocalDate;
 public class SustainabilityMetric {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "metric_seq")
-    @SequenceGenerator(
-            name = "metric_seq",
-            sequenceName = "SUSTAINABILITY_METRIC_SEQ",
-            allocationSize = 1
-    )
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "METRIC_ID")
     private Long metricId;
 

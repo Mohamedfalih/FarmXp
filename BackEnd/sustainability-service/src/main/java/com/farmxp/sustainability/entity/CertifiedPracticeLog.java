@@ -12,12 +12,7 @@ import java.time.LocalDateTime;
 public class CertifiedPracticeLog {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "practice_log_seq")
-    @SequenceGenerator(
-            name = "practice_log_seq",
-            sequenceName = "CERTIFIED_PRACTICE_LOG_SEQ",
-            allocationSize = 1
-    )
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "PRACTICE_LOG_ID")
     private Long practiceLogId;
 
