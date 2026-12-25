@@ -28,6 +28,7 @@ public class AiService {
 
     public AiService(
             @Value("${gemini.api.key:}") String geminiApiKey,
+            @Value("${ai.recommendation.base-url}") String pythonBaseUrl,
             com.farmxp.ai.client.FarmerClient farmerClient,
             com.farmxp.ai.client.LearningClient learningClient,
             com.farmxp.ai.client.SustainabilityClient sustainabilityClient) {
@@ -50,7 +51,7 @@ public class AiService {
 
         this.pythonClient = RestClient.builder()
                 .requestFactory(factory)
-                .baseUrl("http://localhost:8000")
+                .baseUrl(pythonBaseUrl)
                 .build();
     }
 
